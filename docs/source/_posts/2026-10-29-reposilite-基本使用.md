@@ -202,4 +202,6 @@ C:/Users/laolang/.m2/settings_reposilite.xml
 </distributionManagement>
 ```
 
+# docker 运行
+
 
