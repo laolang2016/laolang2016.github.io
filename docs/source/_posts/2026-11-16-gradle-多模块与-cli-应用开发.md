@@ -9,3 +9,6 @@ tags:
   - gradle
 ---
 
+# 初始化项目
+
+首先按照 [gradle hello world](/2026/11/15/gradle-hello-world/) 初始化一个基本的 gradle 项目,注意: 不要修改默认的项目结构

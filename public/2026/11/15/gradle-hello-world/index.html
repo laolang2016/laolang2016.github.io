@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>gradle hello world | 野鬼圣经</title><meta name="author" content="潼关路边的一只野鬼"><meta name="copyright" content="潼关路边的一只野鬼"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="下载与环境配置下载地址访问 https:&#x2F;&#x2F;gradle.org&#x2F;releases&#x2F; , 下载最新版本即可  环境变量GRADLE_HOME: gradle 安装目录 GRADLE_USER_HOME: 默认依赖下载路径 PATH: %GRADLE_HOME%\bin 第一个项目新建项目12345678910111213141516171819202122232425262728293031323">
+<meta property="og:type" content="article">
+<meta property="og:title" content="gradle hello world">
+<meta property="og:url" content="https://laolang2016.github.io/2026/11/15/gradle-hello-world/index.html">
+<meta property="og:site_name" content="野鬼圣经">
+<meta property="og:description" content="下载与环境配置下载地址访问 https:&#x2F;&#x2F;gradle.org&#x2F;releases&#x2F; , 下载最新版本即可  环境变量GRADLE_HOME: gradle 安装目录 GRADLE_USER_HOME: 默认依赖下载路径 PATH: %GRADLE_HOME%\bin 第一个项目新建项目12345678910111213141516171819202122232425262728293031323">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://laolang2016.github.io/upload/avatar.jpg">
+<meta property="article:published_time" content="2026-11-15T07:15:16.000Z">
+<meta property="article:modified_time" content="2026-11-15T17:56:49.527Z">
+<meta property="article:author" content="潼关路边的一只野鬼">
+<meta property="article:tag" content="gradle">
+<meta property="article:tag" content="java">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://laolang2016.github.io/upload/avatar.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "gradle hello world",
+  "url": "https://laolang2016.github.io/2026/11/15/gradle-hello-world/",
+  "image": "https://laolang2016.github.io/upload/avatar.jpg",
+  "datePublished": "2026-11-15T07:15:16.000Z",
+  "dateModified": "2026-11-15T17:56:49.527Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "潼关路边的一只野鬼",
+      "url": "https://laolang2016.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://laolang2016.github.io/2026/11/15/gradle-hello-world/index.html"><link rel="preconnect"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.1.0"><link rel="stylesheet" href="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.css?v=6.1.9" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: true,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'gradle hello world',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/style/style.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/upload/bg.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/upload/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">111</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">野鬼圣经</span></a><a class="nav-page-title" href="/"><span class="site-name">gradle hello world</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">gradle hello world</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-15T07:15:16.000Z" title="发表于 2026-11-15 15:15:16">2026-11-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-15T17:56:49.527Z" title="更新于 2026-11-16 01:56:49">2026-11-16</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/java/">java</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/java/gradle/">gradle</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12分钟</span></span></div></div></div><article class="container post-content" id="article-container"><h1 id="下载与环境配置"><a href="#下载与环境配置" class="headerlink" title="下载与环境配置"></a>下载与环境配置</h1><h2 id="下载地址"><a href="#下载地址" class="headerlink" title="下载地址"></a>下载地址</h2><p>访问 <a target="_blank" rel="noopener" href="https://gradle.org/releases/">https://gradle.org/releases/</a> , 下载最新版本即可</p>
+<p><img src="/images/2026-11-15-gradle-hello-world/001.png"></p>
+<h2 id="环境变量"><a href="#环境变量" class="headerlink" title="环境变量"></a>环境变量</h2><p>GRADLE_HOME: gradle 安装目录</p>
+<p>GRADLE_USER_HOME: 默认依赖下载路径</p>
+<p>PATH: %GRADLE_HOME%\bin</p>
+<h1 id="第一个项目"><a href="#第一个项目" class="headerlink" title="第一个项目"></a>第一个项目</h1><h2 id="新建项目"><a href="#新建项目" class="headerlink" title="新建项目"></a>新建项目</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">mkdir</span> gradle-hello</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">cd</span> gradle-hello/</span><br><span class="line"></span><br><span class="line">$ gradle init</span><br><span class="line"></span><br><span class="line">Select <span class="built_in">type</span> of build to generate:</span><br><span class="line">  1: Application</span><br><span class="line">  2: Library</span><br><span class="line">  3: Gradle plugin</span><br><span class="line">  4: Basic (build structure only)</span><br><span class="line">Enter selection (default: Application) [1..4]</span><br><span class="line"></span><br><span class="line">Select implementation language:</span><br><span class="line">  1: Java</span><br><span class="line">  2: Kotlin</span><br><span class="line">  3: Groovy</span><br><span class="line">  4: Scala</span><br><span class="line">  5: C++</span><br><span class="line">  6: Swift</span><br><span class="line">Enter selection (default: Java) [1..6]</span><br><span class="line"></span><br><span class="line">Enter target Java version (min: 7, default: 21):</span><br><span class="line"></span><br><span class="line">Project name (default: gradle-hello):</span><br><span class="line"></span><br><span class="line">Select application structure:</span><br><span class="line">  1: Single application project</span><br><span class="line">  2: Application and library project</span><br><span class="line">Enter selection (default: Single application project) [1..2]</span><br><span class="line"></span><br><span class="line">Select build script DSL:</span><br><span class="line">  1: Kotlin</span><br><span class="line">  2: Groovy</span><br><span class="line">Enter selection (default: Kotlin) [1..2]</span><br><span class="line"></span><br><span class="line">Select <span class="built_in">test</span> framework:</span><br><span class="line">  1: JUnit 4</span><br><span class="line">  2: TestNG</span><br><span class="line">  3: Spock</span><br><span class="line">  4: JUnit Jupiter</span><br><span class="line">Enter selection (default: JUnit Jupiter) [1..4]</span><br><span class="line"></span><br><span class="line">Generate build using new APIs and behavior (some features may change <span class="keyword">in</span> the next minor release)? (default: no) [<span class="built_in">yes</span>, no]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">&gt; Task :init</span><br><span class="line">Learn more about Gradle by exploring our Samples at https://docs.gradle.org/9.9.1/samples/sample_building_java_applications.html</span><br><span class="line"></span><br><span class="line">BUILD SUCCESSFUL <span class="keyword">in</span> 12s</span><br><span class="line">1 actionable task: 1 executed</span><br></pre></td></tr></table></figure>
+
+<h2 id="加速配置"><a href="#加速配置" class="headerlink" title="加速配置"></a>加速配置</h2><figure class="highlight diff"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br></pre></td><td class="code"><pre><span class="line">$ git diff</span><br><span class="line">warning: in the working copy of &#x27;apiman/study/gradle-study/gradle-hello/gradle/wrapper/gradle-wrapper.properties&#x27;, LF will be replaced by CRLF the next time Git touches it</span><br><span class="line"><span class="comment">diff --git a/apiman/study/gradle-study/gradle-hello/app/build.gradle.kts b/apiman/study/gradle-study/gradle-hello/app/build.gradle.kts</span></span><br><span class="line"><span class="comment">index 80ef193..c47fa1a 100644</span></span><br><span class="line"><span class="comment">--- a/apiman/study/gradle-study/gradle-hello/app/build.gradle.kts</span></span><br><span class="line"><span class="comment">+++ b/apiman/study/gradle-study/gradle-hello/app/build.gradle.kts</span></span><br><span class="line"><span class="meta">@@ -12,6 +12,8 @@</span> plugins &#123;</span><br><span class="line"></span><br><span class="line"> repositories &#123;</span><br><span class="line">     // Use Maven Central for resolving dependencies.</span><br><span class="line"><span class="addition">+    maven(&quot;https://maven.aliyun.com/repository/public/&quot;)</span></span><br><span class="line"><span class="addition">+    mavenLocal()</span></span><br><span class="line">     mavenCentral()</span><br><span class="line"> &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">diff --git a/apiman/study/gradle-study/gradle-hello/gradle/wrapper/gradle-wrapper.properties b/apiman/study/gradle-study/gradle-hello/gradle/wrapper/gradle-wrapper.properties</span></span><br><span class="line"><span class="comment">index 04d7959..d6ebb33 100644</span></span><br><span class="line"><span class="comment">--- a/apiman/study/gradle-study/gradle-hello/gradle/wrapper/gradle-wrapper.properties</span></span><br><span class="line"><span class="comment">+++ b/apiman/study/gradle-study/gradle-hello/gradle/wrapper/gradle-wrapper.properties</span></span><br><span class="line"><span class="meta">@@ -1,6 +1,7 @@</span></span><br><span class="line"> distributionBase=GRADLE_USER_HOME</span><br><span class="line"> distributionPath=wrapper/dists</span><br><span class="line"><span class="deletion">-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip</span></span><br><span class="line"><span class="addition">+# distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip</span></span><br><span class="line"><span class="addition">+distributionUrl=https\://mirrors.cloud.tencent.com/gradle/gradle-9.9.1-bin.zip</span></span><br><span class="line"> networkTimeout=10000</span><br><span class="line"> retries=0</span><br><span class="line"> retryBackOffMs=500</span><br><span class="line"><span class="comment">diff --git a/apiman/study/gradle-study/gradle-hello/settings.gradle.kts b/apiman/study/gradle-study/gradle-hello/settings.gradle.kts</span></span><br><span class="line"><span class="comment">index 616cc03..fd46adb 100644</span></span><br><span class="line"><span class="comment">--- a/apiman/study/gradle-study/gradle-hello/settings.gradle.kts</span></span><br><span class="line"><span class="comment">+++ b/apiman/study/gradle-study/gradle-hello/settings.gradle.kts</span></span><br><span class="line"><span class="meta">@@ -5,6 +5,24 @@</span></span><br><span class="line">  * For more detailed information on multi-project builds, please refer to https://docs.gradle.org/9.9.1/userguide/multi_project_builds.html in the Gradle documentation.</span><br><span class="line">  */</span><br><span class="line"></span><br><span class="line"><span class="addition">+pluginManagement &#123;</span></span><br><span class="line"><span class="addition">+    repositories &#123;</span></span><br><span class="line"><span class="addition">+        // 1. 阿里云 Maven 插件镜像 (推荐，速度最快)</span></span><br><span class="line"><span class="addition">+        maven(&quot;https://maven.aliyun.com/repository/gradle-plugin/&quot;)</span></span><br><span class="line"><span class="addition">+</span></span><br><span class="line"><span class="addition">+        // 2. 阿里云公共 Maven 镜像 (作为补充，部分插件可能在这里)</span></span><br><span class="line"><span class="addition">+        maven(&quot;https://maven.aliyun.com/repository/public/&quot;)</span></span><br><span class="line"><span class="addition">+</span></span><br><span class="line"><span class="addition">+        // 3. 腾讯 Maven 镜像 (备选)</span></span><br><span class="line"><span class="addition">+        // maven(&quot;https://mirrors.cloud.tencent.com/nexus/repository/maven-public/&quot;)</span></span><br><span class="line"><span class="addition">+</span></span><br><span class="line"><span class="addition">+        // 4. 必须保留 Google 和 Gradle 官方源作为兜底</span></span><br><span class="line"><span class="addition">+        // 如果阿里云没有该插件，Gradle 会依次尝试后面的源</span></span><br><span class="line"><span class="addition">+        google()</span></span><br><span class="line"><span class="addition">+        gradlePluginPortal()</span></span><br><span class="line"><span class="addition">+    &#125;</span></span><br><span class="line"><span class="addition">+&#125;</span></span><br><span class="line"><span class="addition">+</span></span><br><span class="line"> plugins &#123;</span><br><span class="line">     // Apply the foojay-resolver plugin to allow automatic download of JDKs</span><br><span class="line">     id(&quot;org.gradle.toolchains.foojay-resolver-convention&quot;) version &quot;1.0.0&quot;</span><br></pre></td></tr></table></figure>
+
+<h2 id="idea-配置"><a href="#idea-配置" class="headerlink" title="idea 配置"></a>idea 配置</h2><p><img src="/images/2026-11-15-gradle-hello-world/002.png"></p>
+<h2 id="中文乱码问题"><a href="#中文乱码问题" class="headerlink" title="中文乱码问题"></a>中文乱码问题</h2><p>此时在 <code>App.java</code> 中加一行中文输出,会发现输出乱码</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/*</span></span><br><span class="line"><span class="comment"> * This source file was generated by the Gradle &#x27;init&#x27; task</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"><span class="keyword">package</span> org.example;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">App</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> String <span class="title function_">getGreeting</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;Hello World!&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;第一个 gradle 项目&quot;</span>);</span><br><span class="line">        System.out.println(<span class="keyword">new</span> <span class="title class_">App</span>().getGreeting());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">$ ./gradlew run</span><br><span class="line">Reusing configuration cache.</span><br><span class="line"></span><br><span class="line">&gt; Task :app:run</span><br><span class="line">绗竴涓?gradle 椤圭洰</span><br><span class="line">Hello World!</span><br><span class="line"></span><br><span class="line">BUILD SUCCESSFUL <span class="keyword">in</span> 880ms</span><br><span class="line">2 actionable tasks: 2 executed</span><br><span class="line">Configuration cache entry reused.</span><br></pre></td></tr></table></figure>
+
+<p>解决方案</p>
+<p><code>app/build.gradle.kts</code> 添加如下代码</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">tasks.withType&lt;JavaExec&gt; &#123;</span><br><span class="line">    jvmArgs = listOf(</span><br><span class="line">        <span class="string">&quot;-Dfile.encoding=UTF-8&quot;</span>,</span><br><span class="line">        <span class="string">&quot;-Dstdout.encoding=UTF-8&quot;</span>,</span><br><span class="line">        <span class="string">&quot;-Dstderr.encoding=UTF-8&quot;</span></span><br><span class="line">    )</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>git bash 需要修改 <code>.bashrc</code></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># 强制 Git Bash 控制台使用 UTF-8</span><br><span class="line">chcp.com 65001 &gt; /dev/null</span><br><span class="line"># # 设置语言环境为 UTF-8</span><br><span class="line">export LANG=zh_CN.UTF-8</span><br><span class="line">export LC_ALL=zh_CN.UTF-8</span><br></pre></td></tr></table></figure>
+
+<p>cmd 需要执行 <code>chcp 65001</code></p>
+<p>效果如下</p>
+<div class="tabs"><div class="nav-tabs"><button type="button" class="tab active">git bash</button><button type="button" class="tab">cmd</button></div><div class="tab-contents"><div class="tab-item-content active"><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">$  ./gradlew run</span><br><span class="line">Calculating task graph as configuration cache cannot be reused because file <span class="string">&#x27;app\build.gradle.kts&#x27;</span> has changed.</span><br><span class="line"></span><br><span class="line">&gt; Task :app:run</span><br><span class="line">第一个 gradle 项目</span><br><span class="line">Hello World!</span><br><span class="line"></span><br><span class="line">BUILD SUCCESSFUL <span class="keyword">in</span> 2s</span><br><span class="line">2 actionable tasks: 1 executed, 1 up-to-date</span><br><span class="line">Configuration cache entry stored.</span><br></pre></td></tr></table></figure></div><div class="tab-item-content"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">E:\work\gitee\ghost-devstudio\devstudio\apiman\study\gradle-study\gradle-hello&gt;gradlew.bat run</span><br><span class="line">Reusing configuration cache.</span><br><span class="line"></span><br><span class="line">&gt; Task :app:run</span><br><span class="line">第一个 gradle 项目</span><br><span class="line">Hello World!</span><br><span class="line"></span><br><span class="line">BUILD SUCCESSFUL in 823ms</span><br><span class="line">2 actionable tasks: 1 executed, 1 up-to-date</span><br><span class="line">Configuration cache entry reused.</span><br><span class="line"></span><br><span class="line">E:\work\gitee\ghost-devstudio\devstudio\apiman\study\gradle-study\gradle-hello&gt;</span><br></pre></td></tr></table></figure></div></div><div class="tab-to-top"><button type="button" aria-label="scroll to top"><i class="fas fa-arrow-up"></i></button></div></div>
+
+
+
+<h2 id="修改项目结构"><a href="#修改项目结构" class="headerlink" title="修改项目结构"></a>修改项目结构</h2><p>其实 <code>gradle</code> 新建的单模块项目依然是一个多模块结构, 可以按照如下步骤修改</p>
+<ol>
+<li>直接复制 <code>app</code> 目录下的所有文件到根目录</li>
+<li>删除 <code>app</code> 目录</li>
+<li>删除 根目录 <code>settings.gradle.kts</code> 中的 <code>include(&quot;app&quot;)</code></li>
+</ol>
+<p>然后刷新项目即可</p>
+<h2 id="添加依赖"><a href="#添加依赖" class="headerlink" title="添加依赖"></a>添加依赖</h2><p>目前 gradle 在新建项目时会自动创建 gradle&#x2F;libs.versions.toml, 这个目录就是所谓的 version catalog, 关于这个文件的作用可参考:</p>
+<p><a target="_blank" rel="noopener" href="https://docs.gradle.org.cn/current/userguide/centralizing_dependencies.html">集中管理依赖项</a></p>
+<p><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_24889033/article/details/125307004">如何使用Gradle7.0+的VERSION_CATALOG</a></p>
+<p>我们可以在 libs.versions.toml 中添加新的依赖并引用</p>
+<h3 id="gradle-声明依赖的几种方式"><a href="#gradle-声明依赖的几种方式" class="headerlink" title="gradle 声明依赖的几种方式"></a>gradle 声明依赖的几种方式</h3><p>以下表格已经使用了标准的 Markdown 语法，你可以直接复制到任意支持 Markdown 的编辑器中。</p>
+<p><strong>Gradle 9.x 依赖声明方式总览</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">声明方式</th>
+<th align="left">语法示例（Kotlin DSL）</th>
+<th align="left">适用场景</th>
+<th align="left">关键说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>模块依赖（字符串表示法）</strong></td>
+<td align="left"><code>implementation(&quot;com.google.guava:guava:33.5.0-jre&quot;)</code></td>
+<td align="left">引用 Maven 仓库中的外部库，<strong>最常用</strong></td>
+<td align="left">Gradle 9 推荐写法；Map 表示法（<code>group:</code>&#x2F;<code>name:</code>&#x2F;<code>version:</code>）已废弃，Gradle 10 将报错</td>
+</tr>
+<tr>
+<td align="left"><strong>项目依赖</strong></td>
+<td align="left"><code>implementation(project(&quot;:apiman-base:apiman-common&quot;))</code></td>
+<td align="left">多模块项目中引用同一构建内的其他模块</td>
+<td align="left">自动保证被依赖项目先构建</td>
+</tr>
+<tr>
+<td align="left"><strong>文件依赖</strong></td>
+<td align="left"><code>implementation(files(&quot;libs/a.jar&quot;))</code> 或 <code>fileTree(&quot;libs&quot;) &#123; include(&quot;*.jar&quot;) &#125;</code></td>
+<td align="left">直接引用本地 JAR 文件</td>
+<td align="left"><strong>不推荐</strong>，会丢失传递依赖和元数据；优先使用仓库或项目依赖</td>
+</tr>
+<tr>
+<td align="left"><strong>版本目录别名</strong></td>
+<td align="left"><code>implementation(libs.guava)</code></td>
+<td align="left">配合 <code>libs.versions.toml</code> 集中管理版本</td>
+<td align="left">Gradle 推荐的版本集中管理方式，可在多模块间复用</td>
+</tr>
+<tr>
+<td align="left"><strong>平台&#x2F;BOM 约束</strong></td>
+<td align="left"><code>implementation(platform(&quot;org.springframework.boot:spring-boot-dependencies:4.1.2&quot;))</code></td>
+<td align="left">统一管理一组依赖的版本，自身不引入依赖</td>
+<td align="left">配合别名使用时，可省略依赖版本号</td>
+</tr>
+</tbody></table>
+<p><strong>核心依赖配置（Configuration）</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">配置名称</th>
+<th align="left">编译时需要</th>
+<th align="left">运行时需要</th>
+<th align="left">传递给下游消费者（编译）</th>
+<th align="left">典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>api</code></td>
+<td align="left">✅</td>
+<td align="left">✅</td>
+<td align="left">✅</td>
+<td align="left">库的公开 API 中暴露的类型（仅 <code>java-library</code> 插件）</td>
+</tr>
+<tr>
+<td align="left"><code>implementation</code></td>
+<td align="left">✅</td>
+<td align="left">✅</td>
+<td align="left">❌（运行时仍传递）</td>
+<td align="left"><strong>纯内部依赖</strong>，不暴露给消费者；适合大多数场景</td>
+</tr>
+<tr>
+<td align="left"><code>compileOnly</code></td>
+<td align="left">✅</td>
+<td align="left">❌</td>
+<td align="left">❌</td>
+<td align="left">编译期注解、仅编译需要的 API（如 Lombok）</td>
+</tr>
+<tr>
+<td align="left"><code>runtimeOnly</code></td>
+<td align="left">❌</td>
+<td align="left">✅</td>
+<td align="left">❌（运行时传递）</td>
+<td align="left">数据库驱动、日志实现等仅在运行时需要的库</td>
+</tr>
+<tr>
+<td align="left"><code>testImplementation</code></td>
+<td align="left">✅（测试）</td>
+<td align="left">✅（测试）</td>
+<td align="left">—</td>
+<td align="left">测试代码的依赖（JUnit、AssertJ 等）</td>
+</tr>
+<tr>
+<td align="left"><code>testCompileOnly</code></td>
+<td align="left">✅（测试）</td>
+<td align="left">❌</td>
+<td align="left">—</td>
+<td align="left">仅测试编译期需要（如测试用 Lombok）</td>
+</tr>
+<tr>
+<td align="left"><code>testRuntimeOnly</code></td>
+<td align="left">❌</td>
+<td align="left">✅（测试）</td>
+<td align="left">—</td>
+<td align="left">仅测试运行时需要（如 <code>junit-platform-launcher</code>）</td>
+</tr>
+<tr>
+<td align="left"><code>annotationProcessor</code></td>
+<td align="left">✅（编译期处理器）</td>
+<td align="left">❌</td>
+<td align="left">❌</td>
+<td align="left">注解处理器（如 Lombok 的 processor）</td>
+</tr>
+</tbody></table>
+<h3 id="libs-versions-toml"><a href="#libs-versions-toml" class="headerlink" title="libs.versions.toml"></a>libs.versions.toml</h3><figure class="highlight toml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># This file was generated by the Gradle &#x27;init&#x27; task.</span></span><br><span class="line"><span class="comment"># https://docs.gradle.org/current/userguide/version_catalogs.html#sec::toml-dependencies-format</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 集中声明版本</span></span><br><span class="line"><span class="section">[versions]</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># tool</span></span><br><span class="line"><span class="attr">lombok</span> = <span class="string">&quot;1.18.48&quot;</span></span><br><span class="line"><span class="attr">guava</span> = <span class="string">&quot;33.5.0-jre&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># log</span></span><br><span class="line"><span class="attr">slf4j-api</span> = <span class="string">&quot;2.0.20&quot;</span></span><br><span class="line"><span class="attr">log4j-core</span> = <span class="string">&quot;2.25.5&quot;</span></span><br><span class="line"><span class="attr">log4j-slf4j2-impl</span> = <span class="string">&quot;2.25.5&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># test</span></span><br><span class="line"><span class="attr">junit</span> = <span class="string">&quot;6.0.3&quot;</span></span><br><span class="line"><span class="attr">assertj-core</span> = <span class="string">&quot;3.27.7&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 集中声明依赖</span></span><br><span class="line"><span class="section">[libraries]</span></span><br><span class="line"><span class="attr">lombok</span> = &#123; module = <span class="string">&quot;org.projectlombok:lombok&quot;</span>, version.ref = <span class="string">&quot;lombok&quot;</span> &#125;</span><br><span class="line"><span class="attr">guava</span> = &#123; module = <span class="string">&quot;com.google.guava:guava&quot;</span>, version.ref = <span class="string">&quot;guava&quot;</span> &#125;</span><br><span class="line"></span><br><span class="line"><span class="attr">slf4j-api</span> = &#123; module = <span class="string">&quot;org.slf4j:slf4j-api&quot;</span>, version.ref = <span class="string">&quot;slf4j-api&quot;</span> &#125;</span><br><span class="line"><span class="attr">log4j-core</span> = &#123; module = <span class="string">&quot;org.apache.logging.log4j:log4j-core&quot;</span>, version.ref = <span class="string">&quot;log4j-core&quot;</span> &#125;</span><br><span class="line"><span class="attr">log4j-slf4j2-impl</span> = &#123; module = <span class="string">&quot;org.apache.logging.log4j:log4j-slf4j2-impl&quot;</span>, version.ref = <span class="string">&quot;log4j-slf4j2-impl&quot;</span> &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可以引入 bom</span></span><br><span class="line"><span class="attr">junit-bom</span> = &#123; module = <span class="string">&quot;org.junit:junit-bom&quot;</span>, version.ref = <span class="string">&quot;junit&quot;</span> &#125;</span><br><span class="line"><span class="comment"># 引入 bom 后,可省略版本</span></span><br><span class="line"><span class="attr">junit-jupiter</span> = &#123; module = <span class="string">&quot;org.junit.jupiter:junit-jupiter&quot;</span> &#125;</span><br><span class="line"><span class="attr">junit-platform-launcher</span> = &#123; module = <span class="string">&quot;org.junit.platform:junit-platform-launcher&quot;</span> &#125;</span><br><span class="line"><span class="attr">assertj-core</span> = &#123; module = <span class="string">&quot;org.assertj:assertj-core&quot;</span>, version.ref = <span class="string">&quot;assertj-core&quot;</span> &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 依赖分组</span></span><br><span class="line"><span class="section">[bundles]</span></span><br><span class="line"><span class="attr">log4j2</span> = [<span class="string">&quot;slf4j-api&quot;</span>, <span class="string">&quot;log4j-core&quot;</span>, <span class="string">&quot;log4j-slf4j2-impl&quot;</span>]</span><br><span class="line"><span class="attr">test</span> = [<span class="string">&quot;junit-jupiter&quot;</span>, <span class="string">&quot;assertj-core&quot;</span>]</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="app-build-gradle-kts"><a href="#app-build-gradle-kts" class="headerlink" title="app&#x2F;build.gradle.kts"></a>app&#x2F;build.gradle.kts</h3><figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/*</span></span><br><span class="line"><span class="comment"> * This file was generated by the Gradle &#x27;init&#x27; task.</span></span><br><span class="line"><span class="comment"> *</span></span><br><span class="line"><span class="comment"> * This generated file contains a sample Java application project to get you started.</span></span><br><span class="line"><span class="comment"> * For more details on building Java &amp; JVM projects, please refer to https://docs.gradle.org/9.9.1/userguide/building_java_projects.html in the Gradle documentation.</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"></span><br><span class="line">plugins &#123;</span><br><span class="line">    <span class="comment">// Apply the application plugin to add support for building a CLI application in Java.</span></span><br><span class="line">    application</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">repositories &#123;</span><br><span class="line">    <span class="comment">// Use Maven Central for resolving dependencies.</span></span><br><span class="line">    maven(<span class="string">&quot;https://maven.aliyun.com/repository/public/&quot;</span>)</span><br><span class="line">    mavenLocal()</span><br><span class="line">    mavenCentral()</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">dependencies &#123;</span><br><span class="line">    <span class="comment">// lombok 和 maven 使用略有区别</span></span><br><span class="line">    compileOnly(libs.lombok)</span><br><span class="line">    annotationProcessor(libs.lombok)</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 内部依赖</span></span><br><span class="line">    implementation(libs.guava)</span><br><span class="line">    implementation(libs.bundles.log4j2)</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 测试 lombok 需要单独声明</span></span><br><span class="line">    testCompileOnly(libs.lombok)</span><br><span class="line">    testAnnotationProcessor(libs.lombok)</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 使用 bom</span></span><br><span class="line">    testImplementation(platform(libs.junit.bom))</span><br><span class="line">    <span class="comment">// 使用 bundles</span></span><br><span class="line">    testImplementation(libs.bundles.test)</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 必须声明该依赖,否则无法运行测试</span></span><br><span class="line">    testRuntimeOnly(libs.junit.platform.launcher)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Apply a specific Java toolchain to ease working on different environments.</span></span><br><span class="line">java &#123;</span><br><span class="line">    toolchain &#123;</span><br><span class="line">        languageVersion = JavaLanguageVersion.of(<span class="number">21</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">application &#123;</span><br><span class="line">    <span class="comment">// Define the main class for the application.</span></span><br><span class="line">    mainClass = <span class="string">&quot;com.laolang.devstudio.apiman.ApiManApplication&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">tasks.withType&lt;JavaExec&gt; &#123;</span><br><span class="line">    jvmArgs = listOf(</span><br><span class="line">        <span class="string">&quot;-Dfile.encoding=UTF-8&quot;</span>,</span><br><span class="line">        <span class="string">&quot;-Dstdout.encoding=UTF-8&quot;</span>,</span><br><span class="line">        <span class="string">&quot;-Dstderr.encoding=UTF-8&quot;</span></span><br><span class="line">    )</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">tasks.named&lt;Test&gt;(<span class="string">&quot;test&quot;</span>) &#123;</span><br><span class="line">    <span class="comment">// Use JUnit Platform for unit tests.</span></span><br><span class="line">    useJUnitPlatform()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="使用-jacoco-插件"><a href="#使用-jacoco-插件" class="headerlink" title="使用 jacoco 插件"></a>使用 jacoco 插件</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line">/* 添加 jacocoi 插件 */</span><br><span class="line">plugins &#123;</span><br><span class="line">    // Apply the application plugin to add support for building a CLI application in Java.</span><br><span class="line">    application</span><br><span class="line">    jacoco</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">...</span><br><span class="line"></span><br><span class="line">/* 修改测试任务 */</span><br><span class="line"></span><br><span class="line">tasks.named&lt;Test&gt;(&quot;test&quot;) &#123;</span><br><span class="line">    // Use JUnit Platform for unit tests.</span><br><span class="line">    useJUnitPlatform()</span><br><span class="line"></span><br><span class="line">    // 输出详细日志</span><br><span class="line">    testLogging &#123;</span><br><span class="line">        // 记录日志的事件类型</span><br><span class="line">        events(&quot;FAILED&quot;, &quot;PASSED&quot;, &quot;SKIPPED&quot;, &quot;STANDARD_ERROR&quot;, &quot;STANDARD_OUT&quot;, &quot;STARTED&quot;)</span><br><span class="line">        // 记录测试异常的格式</span><br><span class="line">        // FULL: 完整显示异常</span><br><span class="line">        // SHORT: 异常的简短显示</span><br><span class="line">        exceptionFormat = TestExceptionFormat.FULL</span><br><span class="line">        // 是否记录标准输出和标准错误的输出</span><br><span class="line">        showStandardStreams = true</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    finalizedBy(tasks.jacocoTestReport)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">/* 添加 jacoico 任务 */</span><br><span class="line"></span><br><span class="line">tasks.named&lt;JacocoReport&gt;(&quot;jacocoTestReport&quot;) &#123;</span><br><span class="line">    dependsOn(tasks.test)</span><br><span class="line"></span><br><span class="line">    reports &#123;</span><br><span class="line">        // 把不需要的报告去掉</span><br><span class="line">        xml.required.set(false)</span><br><span class="line">        csv.required.set(false)</span><br><span class="line"></span><br><span class="line">        // 只启用 html 报告</span><br><span class="line">        html.required.set(true)</span><br><span class="line"></span><br><span class="line">        // jacoco 报告位置</span><br><span class="line">//        html.outputLocation.set(layout.buildDirectory.dir(&quot;jacocoHtml&quot;))</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>运行 <code>./gradlew test</code> 之后即可在 <code>app/build/reports/jacoco/test/html</code> 查看 jacoco 报告</p>
+<h2 id="打包"><a href="#打包" class="headerlink" title="打包"></a>打包</h2><p>运行 <code>./gradlew build</code> 即可打包,可在 <code>app/build/distributions</code> 目录看到打包后的压缩包</p>
+<p>更详细的打包参考其他文章</p>
+<h2 id="发布本地-maven"><a href="#发布本地-maven" class="headerlink" title="发布本地 maven"></a>发布本地 maven</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">/* 添加插件 */</span><br><span class="line">plugins &#123;</span><br><span class="line">    // Apply the application plugin to add support for building a CLI application in Java.</span><br><span class="line">    application</span><br><span class="line">    jacoco</span><br><span class="line">    id(&quot;maven-publish&quot;)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">// 项目坐标</span><br><span class="line">group = &quot;com.laolang.devstudio.apiman&quot;</span><br><span class="line">version = &quot;0.0.1&quot;</span><br><span class="line"></span><br><span class="line">/**</span><br><span class="line"> * 发布到本地 maven 仓库</span><br><span class="line"> */</span><br><span class="line">publishing &#123;</span><br><span class="line">    repositories &#123;</span><br><span class="line">        mavenLocal()</span><br><span class="line">    &#125;</span><br><span class="line">    publications &#123;</span><br><span class="line">        create&lt;MavenPublication&gt;(&quot;maven&quot;) &#123;</span><br><span class="line">            groupId = project.group.toString()</span><br><span class="line">            artifactId = project.name</span><br><span class="line">            version = project.version.toString()</span><br><span class="line"></span><br><span class="line">            from(components[&quot;java&quot;])</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>运行 <code>./gradlew publishToMavenLocal</code> 即可发布到本地 maven 仓库</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://laolang2016.github.io">潼关路边的一只野鬼</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://laolang2016.github.io/2026/11/15/gradle-hello-world/">https://laolang2016.github.io/2026/11/15/gradle-hello-world/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://laolang2016.github.io" target="_blank">野鬼圣经</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/java/">java</a><a class="post-meta__tags" href="/tags/gradle/">gradle</a></div><div class="post-share"><div class="social-share" data-image="/upload/avatar.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/upload/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">潼关路边的一只野鬼</div><div class="author-info-description">潼关路上始终是黑暗的</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">111</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">59</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"><span class="toc-number">1.</span> <span class="toc-text">下载与环境配置</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">1.1.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="toc-number">1.2.</span> <span class="toc-text">环境变量</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E9%A1%B9%E7%9B%AE"><span class="toc-number">2.</span> <span class="toc-text">第一个项目</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E5%BB%BA%E9%A1%B9%E7%9B%AE"><span class="toc-number">2.1.</span> <span class="toc-text">新建项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A0%E9%80%9F%E9%85%8D%E7%BD%AE"><span class="toc-number">2.2.</span> <span class="toc-text">加速配置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#idea-%E9%85%8D%E7%BD%AE"><span class="toc-number">2.3.</span> <span class="toc-text">idea 配置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AD%E6%96%87%E4%B9%B1%E7%A0%81%E9%97%AE%E9%A2%98"><span class="toc-number">2.4.</span> <span class="toc-text">中文乱码问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E6%94%B9%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-number">2.5.</span> <span class="toc-text">修改项目结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%BB%E5%8A%A0%E4%BE%9D%E8%B5%96"><span class="toc-number">2.6.</span> <span class="toc-text">添加依赖</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#gradle-%E5%A3%B0%E6%98%8E%E4%BE%9D%E8%B5%96%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E5%BC%8F"><span class="toc-number">2.6.1.</span> <span class="toc-text">gradle 声明依赖的几种方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#libs-versions-toml"><span class="toc-number">2.6.2.</span> <span class="toc-text">libs.versions.toml</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#app-build-gradle-kts"><span class="toc-number">2.6.3.</span> <span class="toc-text">app&#x2F;build.gradle.kts</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8-jacoco-%E6%8F%92%E4%BB%B6"><span class="toc-number">2.7.</span> <span class="toc-text">使用 jacoco 插件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%93%E5%8C%85"><span class="toc-number">2.8.</span> <span class="toc-text">打包</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E6%9C%AC%E5%9C%B0-maven"><span class="toc-number">2.9.</span> <span class="toc-text">发布本地 maven</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/rocketmq-%E5%8D%95%E6%9C%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/" title="rocketmq 单机环境搭建">rocketmq 单机环境搭建</a><time datetime="2026-12-13T15:04:09.000Z" title="发表于 2026-12-13 23:04:09">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/rocketmq-%E6%80%BB%E8%A7%88/" title="rocketmq 总览">rocketmq 总览</a><time datetime="2026-12-13T15:04:02.000Z" title="发表于 2026-12-13 23:04:02">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/26/spring-%E6%BA%90%E7%A0%81%E6%90%AD%E5%BB%BA/" title="spring 源码搭建">spring 源码搭建</a><time datetime="2026-11-26T14:54:47.000Z" title="发表于 2026-11-26 22:54:47">2026-11-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/16/gradle-%E5%A4%9A%E6%A8%A1%E5%9D%97%E4%B8%8E-cli-%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" title="gradle 多模块与 cli 应用开发">gradle 多模块与 cli 应用开发</a><time datetime="2026-11-15T17:55:38.000Z" title="发表于 2026-11-16 01:55:38">2026-11-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/15/gradle-hello-world/" title="gradle hello world">gradle hello world</a><time datetime="2026-11-15T07:15:16.000Z" title="发表于 2026-11-15 15:15:16">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2016 - 2026 By 潼关路边的一只野鬼</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">简</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.umd.js?v=6.1.9"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('/pluginsSrc/mermaid/dist/mermaid.min.js?v=11.12.2').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const applyThemeDefaultsConfig = theme => {
+    if (theme === 'dark-mode') {
+      Chart.defaults.color = "rgba(255, 255, 255, 0.8)"
+      Chart.defaults.borderColor = "rgba(255, 255, 255, 0.2)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    } else {
+      Chart.defaults.color = "rgba(0, 0, 0, 0.8)"
+      Chart.defaults.borderColor = "rgba(0, 0, 0, 0.1)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    }
+  }
+
+  // Recursively traverse the config object and automatically apply theme-specific color schemes
+  const applyThemeConfig = (obj, theme) => {
+    if (typeof obj !== 'object' || obj === null) return
+
+    Object.keys(obj).forEach(key => {
+      const value = obj[key]
+      // If the property is an object and has theme-specific options, apply them
+      if (typeof value === 'object' && value !== null) {
+        if (value[theme]) {
+          obj[key] = value[theme] // Apply the value for the current theme
+        } else {
+          // Recursively process child objects
+          applyThemeConfig(value, theme)
+        }
+      }
+    })
+  }
+
+  const runChartJS = ele => {
+    window.loadChartJS = true
+
+    Array.from(ele).forEach((item, index) => {
+      const chartSrc = item.firstElementChild
+      const chartID = item.getAttribute('data-chartjs-id') || ('chartjs-' + index) // Use custom ID or default ID
+      const width = item.getAttribute('data-width')
+      const existingCanvas = document.getElementById(chartID)
+
+      // If a canvas already exists, remove it to avoid rendering duplicates
+      if (existingCanvas) {
+          existingCanvas.parentNode.remove()
+      }
+
+      const chartDefinition = chartSrc.textContent
+      const canvas = document.createElement('canvas')
+      canvas.id = chartID
+
+      const div = document.createElement('div')
+      div.className = 'chartjs-wrap'
+
+      if (width) {
+        div.style.width = width
+      }
+
+      div.appendChild(canvas)
+      chartSrc.insertAdjacentElement('afterend', div)
+
+      const ctx = document.getElementById(chartID).getContext('2d')
+
+      const config = JSON.parse(chartDefinition)
+
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : 'light-mode'
+
+      // Set default styles (initial setup)
+      applyThemeDefaultsConfig(theme)
+
+      // Automatically traverse the config and apply dual-mode color schemes
+      applyThemeConfig(config, theme)
+
+      new Chart(ctx, config)
+    })
+  }
+
+  const loadChartJS = () => {
+    const chartJSEle = document.querySelectorAll('#article-container .chartjs-container')
+    if (chartJSEle.length === 0) return
+
+    window.loadChartJS ? runChartJS(chartJSEle) : btf.getScript('/pluginsSrc/chart.js/dist/chart.umd.js?v=4.5.1').then(() => runChartJS(chartJSEle))
+  }
+
+  // Listen for theme change events
+  btf.addGlobalFn('themeChange', loadChartJS, 'chartjs')
+  btf.addGlobalFn('encrypt', loadChartJS, 'chartjs')
+
+  window.pjax ? loadChartJS() : document.addEventListener('DOMContentLoaded', loadChartJS)
+})()</script></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
